@@ -1,5 +1,19 @@
 # Xync Voice Design
 
+## Screenshots
+
+![Voice studio](docs/screenshots/studio.png)
+
+| Voice design | Dubbing |
+|---|---|
+| ![Voice design](docs/screenshots/voice-design.png) | ![Dubbing](docs/screenshots/dubbing.png) |
+
+| Production | Training |
+|---|---|
+| ![Production](docs/screenshots/production.png) | ![Training](docs/screenshots/training-voice.png) |
+
+![Models](docs/screenshots/models.png)
+
 ## Start on Windows
 
 Double-click **Start Studio.cmd**. The launcher prepares Python 3.12 and the studio server, waits for it to respond, then opens your default browser. Each speech engine installs its own runtime and downloads missing models when you first render with it. Keep an internet connection available for that first render. The status panel shows setup progress. To create a Start menu shortcut on another PC, run `& '.\Start Studio.ps1' -StartMenuShortcut` in PowerShell.
