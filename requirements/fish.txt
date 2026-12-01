@@ -1,0 +1,18 @@
+# Runtime imports of the pinned Fish S2 Pro inference and codec modules.
+torch==2.7.1
+torchaudio==2.7.1
+numpy==1.26.4
+transformers==5.2.0
+hydra-core
+lightning
+natsort
+loguru
+loralib
+pyrootutils
+einops
+einx==0.2.2
+pydantic>=2.9,<3
+descript-audio-codec==1.0.0
+safetensors
+soundfile
+setuptools<81

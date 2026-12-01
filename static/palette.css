@@ -1,0 +1,51 @@
+/* Xync Voice Design's soft-paper palette. Shared by the studio and training host.
+   Layers step down gently (canvas < rail < surface) so white mode stays calm, not glaring. */
+:root,:host {
+  color-scheme:light;
+  --canvas:#f3f3f0;
+  --rail:#fbfbf9;
+  --surface:#ffffff;
+  --raised:#ffffff;
+  --hover:#efefeb;
+  --line:#e6e6e1;
+  --strong-line:#d6d7d0;
+  --ink:#17191a;
+  --muted:#4d5450;
+  --dim:#7a817c;
+  --accent:#137448;
+  --accent-text:#11623d;
+  --accent-soft:#e8f4ec;
+  --accent-ink:#ffffff;
+  --cta-border:#0f6340;
+  --cta-radius:10px;
+  --wave:#c9ccc6;
+  --wave-played:#137448;
+  --online:#16a05c;
+  --shadow-sm:0 1px 2px #1a1f1c0d,0 1px 1px #1a1f1c08;
+  --shadow-md:0 1px 2px #1a1f1c0a,0 6px 18px -6px #1a1f1c1f;
+}
+
+/* Dark mode: near-black studio, neutral greys, the same green accent lifted for contrast. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --canvas:#101011;
+  --rail:#161618;
+  --surface:#1c1c1f;
+  --raised:#212125;
+  --hover:#27272b;
+  --line:#2a2a2f;
+  --strong-line:#3a3a40;
+  --ink:#ededee;
+  --muted:#a9a9b0;
+  --dim:#7d7d85;
+  --accent:#1c9a60;
+  --accent-text:#4fd296;
+  --accent-soft:#142a1f;
+  --accent-ink:#ffffff;
+  --cta-border:#1c9a60;
+  --wave:#3c3c43;
+  --wave-played:#3fd08c;
+  --online:#3fd08c;
+  --shadow-sm:0 1px 2px #00000059;
+  --shadow-md:0 1px 2px #0006,0 10px 28px -10px #000c;
+}

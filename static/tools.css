@@ -1,0 +1,329 @@
+.toolpage {
+  --tool-nav-width: 174px;
+  --studio-width: calc(100% - 48px);
+  --panel-border: 1px solid var(--line);
+  --panel-radius: 11px;
+  --studio-rail: var(--rail);
+  --studio-accent: var(--accent);
+  --control-border: 1px solid var(--strong-line);
+  --control-radius: 7px;
+  --studio-gap: 15px;
+  min-height:100vh;
+  background:var(--canvas);
+  color:var(--ink);
+  font:14px/1.5 DM,'Segoe UI',sans-serif;
+}
+.toolpage:has(#tool-navigation){padding-left:var(--tool-nav-width)}
+.toolpage.tools-nav-collapsed{--tool-nav-width:66px}
+.tools-navigation{position:fixed;z-index:24;inset:0 auto 0 0;width:var(--tool-nav-width);display:flex}
+.tools-navigation .navigation{width:100%;--top-height:59px}
+.toolpage .tools-navigation .nav-item{justify-content:flex-start;gap:9px;background:transparent;border-color:transparent;color:var(--muted);font:650 13px DM,'Segoe UI',sans-serif;padding:0 8px}
+.toolpage .tools-navigation .nav-item[aria-current]{color:var(--ink);background:var(--surface);border-color:var(--line);border-radius:10px;box-shadow:var(--shadow-sm)}
+.toolpage .tools-navigation .nav-item:hover:not([aria-current]){background:var(--surface);color:var(--ink)}
+.toolpage .tools-navigation.nav-collapsed .nav-item{justify-content:center;padding:0}
+.toolpage .tools-navigation .icon-button,.toolpage .tool-feedback .icon-button{background:transparent;border:0;padding:0;color:var(--muted)}
+.toolpage .tools-navigation .icon-button:hover{background:var(--hover)}
+.tool-feedback{position:fixed;z-index:25;top:12px;right:18px;width:min(490px,calc(100% - 36px))}
+
+.toolpage .frame{padding-top:18px}
+.toolpage studio-banner.studio-banner{background:transparent;min-height:0;padding:8px 0 17px;margin:0 auto;gap:6px;border-radius:0}
+.toolpage studio-banner h1 span{display:none}
+.toolpage studio-banner.studio-banner h1{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.055em;color:var(--ink)}
+.toolpage studio-banner.studio-banner p{color:var(--muted);max-width:none;font-size:13px}
+.toolpage .stack{gap:11px}
+.toolpage .card{background:var(--surface);border-color:var(--line)}
+.toolpage .studio-grid .card h2,.toolpage .monitor-card h2{color:var(--ink);font-size:16px}
+.toolpage .studio-grid .card h2 svg{color:var(--dim);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toolpage label,.toolpage legend,.toolpage .note,.toolpage .mini-status,.toolpage .monitor-card .mem{color:var(--muted)}
+.toolpage .card a:not(.act){color:var(--accent-text)}
+.toolpage input:not([type=checkbox]):not([type=radio]):not([type=range]),.toolpage textarea,.toolpage select{background:var(--raised);border-color:var(--strong-line);color:var(--ink)}
+.toolpage input[type=range]{accent-color:var(--accent-text)}
+.toolpage button,.toolpage a.act{background:var(--raised);border-color:var(--strong-line);color:var(--ink)}
+.toolpage button.primary,.toolpage .act.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--cta-border);border-radius:var(--cta-radius)}
+.toolpage button.subtle{background:transparent;color:var(--muted);border-color:transparent}
+.toolpage button.danger{color:var(--accent-text)}
+.toolpage :focus-visible{outline:2px solid var(--accent)}
+.toolpage .filebox{background:var(--raised);border-color:var(--strong-line)}
+.toolpage .filebox:hover,.toolpage .filebox.over,.toolpage .filebox:focus-within{background:var(--hover);border-color:var(--accent-text)}
+.toolpage .message{background:var(--accent-soft);border-color:var(--strong-line);color:var(--accent-text)}
+.toolpage .statusBar{background:var(--surface);border-color:var(--accent-text)}
+.toolpage .target-chips label{border-color:var(--strong-line)}
+.toolpage .seg{border-color:var(--line)}
+.toolpage .studio-grid .railCard{background:none}
+.toolpage .rail-items a,.toolpage .rail-items button{color:var(--muted)}
+.toolpage .rail-items a:hover,.toolpage .rail-items [aria-pressed=true],.toolpage .libraryItem[aria-current=true]{background:var(--accent-soft);border-color:var(--strong-line);color:var(--accent-text)}
+.toolpage .libraryItem small{color:var(--dim)}
+.toolpage .vrow{display:flex;align-items:center;gap:7px;margin:3px 0;padding:5px;border:1px solid var(--line);border-radius:7px}
+.toolpage .vrow.selected{background:var(--accent-soft);border-color:var(--strong-line)}
+.toolpage .vrow .voicePick{flex:1;min-width:0}
+.toolpage .vrow .voicePick strong,.toolpage .vrow .voicePick small{display:block}
+.toolpage .vrow .audition{background:var(--raised)}
+.toolpage .tile{width:32px;height:32px;border-radius:6px;flex:none}
+.toolpage .connectionConfig{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:7px;background:var(--canvas);padding:11px;font:12px/1.5 var(--mono)}
+.toolpage .design-list{display:grid;gap:7px}
+.toolpage .mediaCard{background:var(--raised);color:var(--ink);border:1px solid var(--line)}
+.toolpage .mediaCard p,.toolpage .mediaCard small{color:var(--muted)}
+.toolpage .project-monitor,.toolpage .clip-inspector,.toolpage #dubSettings{background:var(--surface);color:var(--ink)}
+.toolpage .project-state,.toolpage #previewMonitors>summary,.toolpage #closeSettings{color:var(--muted)}
+.toolpage #settingsToggle[aria-expanded=true],.toolpage .settings-tabs button[aria-selected=true]{background:var(--accent-soft);border-color:var(--strong-line);color:var(--accent-text)}
+.toolpage .settings-tabs{background:var(--canvas)}
+.toolpage .settings-tabs button{color:var(--muted)}
+.toolpage .sequence-title button.primary,.toolpage .sequence-tools #seqPlay{color:var(--accent-ink);background:var(--accent)}
+.toolpage [hidden]{display:none!important}
+
+@media(max-width:1260px){.toolpage{--tool-nav-width:151px}}
+@media(max-width:820px){
+  .toolpage,.toolpage.tools-nav-collapsed{--tool-nav-width:56px;--studio-width:calc(100% - 24px)}
+  .toolpage .tools-navigation .nav-item{justify-content:center;padding:0}
+  .toolpage .frame{padding-top:12px}
+}
+@media(max-width:680px){
+  .toolpage .studio-grid{display:flex;flex-direction:column}
+  .toolpage .studio-grid>*{width:100%}
+}
+
+@media(min-width:1101px){
+  .toolpage{--tool-nav-width:clamp(174px,calc(9vw + 20px),200px);--tool-rail:clamp(205px,14.5vw,370px);--tool-inspector:clamp(325px,26vw,680px);--studio-columns:var(--tool-rail) minmax(0,1fr) var(--tool-inspector)}
+  .design-grid{grid-template-columns:minmax(0,1fr) var(--tool-inspector)}
+  .dubbing-grid{grid-template-columns:var(--tool-rail) minmax(0,1fr)}
+  .dubbing-grid #project:has(#dubSettings[open]){grid-template-columns:minmax(0,1fr) var(--tool-inspector)}
+}
+#designForm{container-type:inline-size}
+.direction-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toolpage #designForm .direction-pair textarea,.toolpage #designForm .direction-pair #script{font:450 15px/1.55 DM,sans-serif;height:clamp(125px,15vh,190px);background:var(--surface);box-shadow:inset 0 1px 3px #0002}
+@container(max-width:485px){.direction-pair{grid-template-columns:1fr}}
+#recent{display:grid;gap:0}
+.audition-row{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:5px 0}
+.audition-row:last-child{border-bottom:0}
+.audition-options{grid-column:1/-1;padding:12px;background:var(--raised);border-radius:7px;margin-top:5px}
+.audition-options p{white-space:pre-wrap;overflow-wrap:anywhere}
+.toolpage .clip-menu{padding:3px 8px;letter-spacing:1px}
+.toolpage .take-play,.toolpage .player-play{display:grid;place-items:center;padding:0;border-radius:50%}
+.toolpage .player-play{background:var(--accent);color:var(--accent-ink)}
+.toolpage .take-play:hover{background:var(--accent);color:var(--accent-ink)}
+.toolpage #tool-navigation>.transport,.toolpage #popup-player>.transport{position:fixed;left:var(--tool-nav-width);bottom:0;right:0;z-index:21;min-height:65px}
+.toolpage #popup-player>.transport{left:0}
+.toolpage:has(#tool-navigation),.toolpage:has(#popup-player){padding-bottom:85px}
+.toolpage .transport .icon-button{border:0;background:transparent;padding:0}
+.toolpage .mediaCard .waveform{width:100%;height:36px}
+.toolpage .editor-action-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.toolpage .editor-action-row [role=status]{margin-right:auto;color:var(--muted)}
+.toolpage .sequence+.editor-action-row{background:var(--surface);padding:12px}
+.toolpage #jobStatus:not([hidden]){font-size:12px}
+.toolpage #recent .take-time{white-space:nowrap}
+formant-voices{display:block;min-width:0}
+#chapterCast{min-width:0}
+#editing{margin-bottom:16px;width:100%}.frame:has(#project[hidden])>#editing{display:none}
+
+
+@media(min-width:1450px){.toolpage .cols.chapter-fields{grid-template-columns:1.2fr 1fr 1fr}}
+@media(max-width:1099px){.toolpage #dubSettings[open]{position:static;inset:auto;width:100%;height:auto;max-height:none;border-radius:10px;box-shadow:none;scroll-margin-block:14px}}
+.toolpage .voice-browser .vb-search input[type=search]{background:transparent;padding:0;border:0}
+
+
+.toolpage .studio-rail{min-height:0}
+.toolpage .monitor-card .mem{display:flex;justify-content:space-between;gap:8px}
+.toolpage .transport>.waveform{height:38px}
+.toolpage .transport .now-playing strong,.toolpage .transport .now-playing small{margin:0}
+.toolpage .audio-clip .take-play{width:30px;height:30px;color:var(--ink)}
+.toolpage .audio-clip .take-play:hover{color:var(--accent-ink)}
+.toolpage .seg textarea{min-height:132px;background:var(--surface)}
+.toolpage #chapters .seg{padding:16px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+.toolpage .production-grid #progress{font-size:12px}
+.toolpage #applyChapter:empty,.toolpage #applySpeaker:empty{display:none}
+@media(max-width:600px){.toolpage .transport>.waveform{height:22px}}
+
+.toolpage .workspace-destination{display:inline-flex;flex-flow:row nowrap}
+.toolpage .workspace-destination select{width:auto}
+.toolpage .workspace-destination button{white-space:nowrap}
+.toolpage .production-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.toolpage .production-heading h2{margin-right:auto}
+.toolpage .production-heading #progress{color:var(--muted)}
+.toolpage .chapter-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.toolpage .chapter-footer .editor-action-row{border:0;padding:0}
+.toolpage .seg .row h3{margin-right:auto}
+.toolpage audio:not([controls]){display:none}
+
+.design-workspace{--tool-rail:clamp(280px,21vw,392px)}
+.toolpage #designComposer{padding:12px}
+.toolpage #designComposer>summary{font-size:15px;color:var(--ink);padding:3px}
+.toolpage #designForm{padding:0;border:0;background:none}
+.toolpage #designForm .direction-pair{grid-template-columns:minmax(0,1fr);gap:10px}
+.toolpage #designForm .direction-pair textarea{min-height:76px;height:96px;padding:9px;font-size:14px}
+.toolpage #designForm .direction-pair #script{height:130px;font-size:15px}
+.toolpage #designForm select{padding-inline:6px}
+.toolpage #designForm .cols{gap:7px}
+.toolpage #designForm .design-help summary{font-size:12px;color:var(--muted)}
+.toolpage #designForm #render{flex:1}
+.library-switch{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.toolpage .library-switch button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:6px 10px 9px}
+.toolpage .library-switch [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent-text)}
+.toolpage #designView>section:has(#recent),.toolpage #savedView{border:0;background:none;padding:0}
+.toolpage #recent,.toolpage #saved,.dubbing-recordings{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.audition-row{display:block;position:relative;border:0;padding:0}
+.audition-row .recording-heading{padding-right:35px}
+.audition-row .clip-menu{position:absolute;top:11px;right:12px;color:var(--muted);background:transparent}
+.saved-recording{position:relative;min-width:0}
+.saved-recording .recording-heading{padding-right:65px}
+.saved-recording details summary{position:absolute;right:12px;top:11px;color:var(--muted);font-size:12px}
+.saved-recording details[open]{padding:10px 0}
+.saved-recording details p{margin:0 0 8px}
+.toolpage .mediaCard:has(formant-clip){background:none;border:0;padding:0}
+.toolpage .mediaCard:has(formant-clip)>h3{display:none}
+.toolpage .recording-controls .compact-wave{height:31px}
+@media(min-width:901px) and (max-width:1100px){.design-workspace{grid-template-columns:255px minmax(0,1fr)}.design-workspace .studio-body{grid-column:auto}.design-workspace .design-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.design-workspace .rail-column{gap:7px}.design-workspace #designComposer{padding:10px}}
+
+.production-grid{--tool-rail:clamp(280px,21vw,392px)}
+@media(min-width:1101px){.production-grid{grid-template-columns:var(--tool-rail) minmax(0,1fr) var(--tool-inspector)}}
+.toolpage #chapterEditor textarea{padding:10px;font:450 15px/1.55 DM,sans-serif;background:var(--surface);min-height:155px}
+.toolpage #chapterEditor .editor-action-row{justify-content:stretch}
+.toolpage #generateChapter{flex:1}
+.toolpage #chapterEditor details .row,.toolpage .production-grid details>.stack{margin-top:8px}
+.production-center,.production-center>section{min-width:0}
+.toolpage .production-center #chapterRecordings{gap:8px}
+.toolpage #chapterRecordings>p{padding:16px;border:1px dashed var(--strong-line);border-radius:9px}
+.toolpage .production-center .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+@media(min-width:901px) and (max-width:1100px){.production-grid{grid-template-columns:235px minmax(0,1fr) 260px}}
+@media(max-width:680px){.toolpage #chapterEditor textarea{min-height:112px}}
+
+.toolpage .tool-crumb{margin:0 0 12px;padding:0;color:var(--muted)}
+.toolpage .tool-crumb a{color:var(--muted)}
+.toolpage .profile-dialog{padding:22px}
+.toolpage .profile-dialog:not([open]){display:none}
+.toolpage #recent .history-section{margin:0}
+.toolpage #recent .take-list{display:grid;gap:8px}
+.toolpage .frame{min-height:calc(100vh - 70px)}
+.toolpage .recording-heading .recording-title{font-size:12px}
+
+/* Stacked casting panels scroll with the page. Side-by-side panels keep the
+   filters and transcript in view and give the voice rows the remaining space. */
+.toolpage .voice-casting-panel .vb-list{max-height:none}
+@media(min-width:901px){
+  .toolpage .production-grid .voice-casting-panel{
+    display:flex;flex-direction:column;height:max(420px,var(--casting-space,75dvh))
+  }
+}
+@media(min-width:1101px){
+  .toolpage .design-grid .voice-casting-panel{
+    display:flex;flex-direction:column;height:max(360px,var(--casting-space,75dvh))
+  }
+}
+.voice-casting-panel>formant-voices{flex:1;min-height:0}
+.voice-casting-panel .voice-browser{height:100%;grid-template-rows:auto auto auto auto minmax(54px,1fr)}
+
+/* ───────────── Tool pages share the studio skin ───────────── */
+.toolpage{background:var(--canvas);-webkit-font-smoothing:antialiased}
+.toolpage .frame{padding-top:30px}
+.toolpage studio-banner.studio-banner{padding:4px 0 22px}
+.toolpage studio-banner.studio-banner h1{font-size:clamp(26px,2.1vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.toolpage studio-banner.studio-banner p{color:var(--dim);font-size:13.5px}
+.toolpage .stack{gap:14px}
+.toolpage .card{border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-sm);padding:clamp(16px,1.5vw,22px)}
+.toolpage .studio-grid .card h2,.toolpage .card h2,.toolpage .monitor-card h2{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.toolpage h3{font-size:14px;font-weight:700}
+.toolpage label,.toolpage legend{font-size:12.5px;font-weight:600;color:var(--muted)}
+.toolpage input:not([type=checkbox]):not([type=radio]):not([type=range]),.toolpage textarea,.toolpage select{background:var(--surface);border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow-sm)}
+.toolpage input:not([type=checkbox]):not([type=radio]):not([type=range]):hover,.toolpage textarea:hover,.toolpage select:hover{border-color:var(--strong-line)}
+.toolpage #designForm .direction-pair textarea,.toolpage #designForm .direction-pair #script{box-shadow:var(--shadow-sm)}
+.toolpage button,.toolpage a.act{background:var(--surface);border:1px solid var(--line);border-radius:7px;font:600 13px DM,'Segoe UI',sans-serif;color:var(--ink)}
+.toolpage button:hover:not(:disabled),.toolpage a.act:hover{background:var(--hover)}
+.toolpage button.primary,.toolpage .act.primary{background:var(--accent);border-color:var(--accent);color:#fff;border-radius:7px;font-weight:700}
+.toolpage button.primary:hover:not(:disabled),.toolpage .act.primary:hover{background:#0f6640}
+.toolpage button.subtle{background:transparent;border-color:transparent}
+.toolpage :focus-visible{outline:2px solid #13744866;outline-offset:2px}
+.toolpage input[type=range]{accent-color:var(--accent)}
+.toolpage .filebox{background:var(--surface);border:1.5px dashed var(--strong-line);border-radius:10px}
+.toolpage .filebox:hover,.toolpage .filebox.over,.toolpage .filebox:focus-within{background:var(--accent-soft);border-color:var(--accent)}
+.toolpage .message{background:var(--accent-soft);border:1px solid #13744826;border-radius:8px;color:var(--accent-text)}
+.toolpage .statusBar{border-left:3px solid var(--accent);background:var(--surface);border-radius:7px;box-shadow:var(--shadow-sm)}
+.toolpage .library-switch [aria-pressed=true]{border-bottom-color:var(--accent)}
+.toolpage .library-switch button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none}
+.toolpage .library-switch button:hover:not(:disabled){background:none;color:var(--ink)}
+.toolpage #chapters .seg{border-radius:10px;box-shadow:var(--shadow-sm)}
+.toolpage #chapterRecordings>p{border-radius:10px;border-color:var(--line)}
+.toolpage .tile{border-radius:6px}
+.toolpage .vrow{border-radius:7px}
+.toolpage .recording-heading .recording-title{font-size:13.5px}
+.toolpage .record-buttons .icon-button{border:0;background:transparent}
+.toolpage .take-play,.toolpage .player-play{border:0}
+.toolpage .player-play{background:var(--ink);color:#fff}
+.toolpage .player-play:hover:not(:disabled){background:#000}
+.toolpage .transport{border-top:1px solid var(--line)}
+.toolpage #recent,.toolpage #saved,.dubbing-recordings,.toolpage .production-center #chapterRecordings{gap:12px}
+.toolpage .transport .dock-caption{display:none}
+
+/* ───────────── Dark mode for tool pages ───────────── */
+[data-theme=dark] .toolpage{background:var(--canvas);color:var(--ink)}
+[data-theme=dark] .toolpage .card,[data-theme=dark] .project-monitor,[data-theme=dark] .toolpage #chapters .seg{background:var(--surface);border-color:var(--line)}
+[data-theme=dark] .toolpage .tools-navigation .nav-item[aria-current]{background:var(--hover);border-color:var(--strong-line);box-shadow:none}
+[data-theme=dark] .toolpage .player-play{background:#f1f1f2;color:#111}
+[data-theme=dark] .toolpage .mediaCard{background:var(--raised);color:var(--ink);border-color:var(--line)}
+[data-theme=dark] .clip-inspector{background:var(--surface);color:var(--ink);border-top-color:var(--line)}
+[data-theme=dark] #dubSettings{background:var(--surface);color:var(--ink)}
+[data-theme=dark] .settings-tabs{background:var(--canvas)}
+[data-theme=dark] .toolpage .settings-tabs button[aria-selected=true]{background:var(--hover);color:var(--ink);border-color:var(--strong-line);box-shadow:none}
+[data-theme=dark] .toolpage #settingsToggle[aria-expanded=true]{background:var(--accent-soft);border-color:#1c9a6055;color:var(--accent-text)}
+[data-theme=dark] #dubSettings::backdrop{background:#000a}
+[data-theme=dark] .toolpage .seq-clip[aria-pressed=true]{border-color:#ffffffb0;box-shadow:inset 0 0 0 1px #ffffff40}
+[data-theme=dark] .toolpage .seq-clip{border-color:color-mix(in srgb,var(--track-color) 60%,#000)}
+[data-theme=dark] .toolpage .connectionConfig{background:var(--canvas)}
+[data-theme=dark] .toolpage .libraryItem[aria-current=true]{background:var(--accent-soft);border-color:#1c9a6055;color:var(--accent-text)}
+
+/* ───────────── Tool pages use the studio frame: full-height side panels, scrolling centre ───────────── */
+@media(min-width:1101px){
+  .toolpage:has(:is(.design-workspace,.production-grid,.dubbing-grid)){--dock:74px}
+  .toolpage .frame:has(> :is(.design-workspace,.production-grid,.dubbing-grid)){width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:var(--tool-rail) minmax(0,1fr) var(--tool-inspector);grid-template-rows:auto 1fr;grid-template-areas:'rail banner side' 'rail center side';align-items:start;min-height:calc(100dvh - var(--dock))}
+  .toolpage .frame:has(> .dubbing-grid){grid-template-columns:var(--tool-rail) minmax(0,1fr);grid-template-areas:'rail banner' 'rail center'}
+  .toolpage .frame>:is(.design-workspace,.production-grid,.dubbing-grid),.toolpage .design-workspace .studio-body,.toolpage .design-grid{display:contents}
+  .toolpage .frame:has(> :is(.design-workspace,.production-grid,.dubbing-grid))>studio-banner{grid-area:banner;padding:34px clamp(24px,3vw,56px) 22px}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid)>.rail-column{grid-area:rail}
+  .toolpage .design-grid>.stack:first-child,.toolpage .production-center,.toolpage .dubbing-grid>.stack{grid-area:center;align-self:start;padding:0 clamp(24px,3vw,56px) 40px;min-width:0}
+  .toolpage .design-grid>aside,.toolpage .production-grid>aside{grid-area:side}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid)>.rail-column,.toolpage .design-grid>aside,.toolpage .production-grid>aside{position:sticky;top:0;align-self:start;height:calc(100dvh - var(--dock));overflow:auto;scrollbar-width:thin;background:var(--rail);padding:18px 16px 24px;gap:16px}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid)>.rail-column{border-right:1px solid var(--line)}
+  .toolpage .design-grid>aside,.toolpage .production-grid>aside{border-left:1px solid var(--line)}
+  /* Right panels read like the studio's voice list: no floating card */
+  .toolpage .design-grid>aside>.card,.toolpage .production-grid>aside>.card{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+  .toolpage .design-grid .voice-casting-panel,.toolpage .production-grid .voice-casting-panel{height:100%}
+  .toolpage:has(:is(.design-workspace,.production-grid,.dubbing-grid)) .frame{padding-top:0}
+}
+/* Same header bar as the studio: a top strip across the work area, panels start below it */
+@media(min-width:1101px){
+  .toolpage:has(:is(.design-workspace,.production-grid,.dubbing-grid)){--top:59px}
+  .toolpage .frame:has(> :is(.design-workspace,.production-grid,.dubbing-grid)){grid-template-rows:var(--top) auto 1fr;grid-template-areas:'top top top' 'rail banner side' 'rail center side'}
+  .toolpage .frame:has(> .dubbing-grid){grid-template-areas:'top top' 'rail banner' 'rail center'}
+  .toolpage .frame:has(> :is(.design-workspace,.production-grid,.dubbing-grid))::before{content:"";grid-area:top;position:sticky;top:0;z-index:5;align-self:stretch;background:var(--rail);border-bottom:1px solid var(--line)}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid)>.rail-column{grid-row:2/span 2}
+  .toolpage .design-grid>aside,.toolpage .production-grid>aside{grid-row:2/span 2}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid)>.rail-column,.toolpage .design-grid>aside,.toolpage .production-grid>aside{top:var(--top);height:calc(100dvh - var(--dock) - var(--top))}
+  .toolpage .tool-feedback{top:10px}
+}
+@media(min-width:1101px){
+  .toolpage .frame:has(> .design-workspace),.toolpage .frame:has(> .production-grid){--tool-rail:clamp(272px,21vw,392px)}
+  .toolpage .frame:has(> .dubbing-grid){--tool-rail:clamp(260px,18vw,340px)}
+  .toolpage .frame:has(> :is(.design-workspace,.production-grid,.dubbing-grid)){--tool-inspector:clamp(320px,24vw,460px)}
+}
+@media(min-width:1101px){.toolpage .frame:has(> :is(.design-workspace,.production-grid,.dubbing-grid))>studio-banner.studio-banner{margin:0;justify-self:stretch;justify-content:start;width:auto}}
+
+/* ───────────── Side panels match the studio composer: one surface, flat sections, single dividers ───────────── */
+@media(min-width:1101px){
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column>.studio-rail{background:none;border:0;border-radius:0;padding:0;min-height:0;gap:0}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column .card,.toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column .railCard,.toolpage .studio-rail .railCard{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column>*+*,.toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column .railCard+.railCard,.dubbing-grid .rail-column .railCard+.railCard{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column .railCard{padding-bottom:12px}
+  .toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column h2,.toolpage .studio-rail h2,.toolpage .design-grid>aside h2,.toolpage .production-grid>aside h2{margin:0 0 10px;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .toolpage #designComposer>summary{font-size:14.5px;font-weight:700;padding:0 0 6px}
+}
+/* One call-to-action style everywhere: same height, weight and color as "Generate speech" */
+.toolpage button.primary,.toolpage .act.primary{min-height:40px;padding:0 14px;font:700 13px DM,'Segoe UI',sans-serif;border-radius:7px;background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:none}
+.toolpage button.primary:hover:not(:disabled),.toolpage .act.primary:hover{background:#0f6640;border-color:#0f6640}
+.toolpage button.primary:disabled{opacity:.45}
+.toolpage :is(.design-workspace,.production-grid,.dubbing-grid) .rail-column button.primary{width:100%}
+/* Voice profile: models this voice is available in */
+.toolpage .profile-engines{display:grid;gap:8px}
+.toolpage .profile-engines legend{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.toolpage .profile-engines .target-chips label{cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.toolpage .profile-engines .target-chips label:has(input:checked){background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent-text)}
+.toolpage .profile-engines input{accent-color:var(--accent)}
+.toolpage .profile-models{color:var(--accent-text)}

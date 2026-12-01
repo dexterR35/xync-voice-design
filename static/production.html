@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><script src="/theme.js"></script><script defer src="/studio-components.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Narration production · Xync Voice Design</title><script type="module" src="/production.js"></script><link rel="stylesheet" href="/font/studio-font.css"><link rel="stylesheet" href="/studio-assets/index.css"><script type="module" src="/studio-assets/index.js"></script></head><body class="toolpage" data-initializing><div id="tool-navigation"></div><main class="frame">
+<studio-banner><h1>Production<span>.</span></h1><p>Cast chapters, direct a dialogue, and export a finished audiobook or individual tracks.</p></studio-banner>
+<div class="studio-grid production-grid">
+  <div class="rail-column">
+    
+    <section class="card stack" id="chapterEditor">
+      <h2>Chapter editor</h2>
+      <label>Chapter<select id="castChapter"></select></label>
+      <label>Chapter title<input id="chapterTitle" maxlength="100"></label>
+      <label>Script<textarea id="chapterScript" rows="7" maxlength="5000" placeholder="Enter the words for this chapter or scene."></textarea></label>
+      <div class="editor-action-row"><button id="save">Save draft</button><button id="generateChapter" class="primary">Generate chapter</button></div>
+      <details><summary>Manage chapters</summary><div class="row">
+        <button id="add">Add chapter</button><button id="duplicate">Duplicate chapter</button>
+        <button id="earlier">Move up</button><button id="later">Move down</button><button id="removeChapter" class="subtle danger">Remove chapter</button>
+      </div></details>
+    </section>
+    <details class="card"><summary>Import and dictation</summary><div class="stack">
+      <label class="filebox"><strong>Choose a manuscript</strong><small>TXT, Markdown or Xync Voice Design project</small><input id="manuscript" type="file" accept=".txt,.md,.json"></label>
+      <p class="note">Markdown headings start chapters.</p>
+      <button id="dictate">Open dictation window</button><a class="act" href="/dubbing.html">Transcribe a file</a>
+    </div></details>
+  </div>
+
+  <div class="stack production-center">
+    <div id="message" class="message" role="status"></div>
+    <section class="card stack">
+      <div class="production-heading"><h2>Narration project</h2><span id="progress" role="status">Draft</span></div>
+      <div class="cols"><label>Project name<input id="title" maxlength="120" value="Untitled narration"></label><label>Open project<select id="books"></select></label></div>
+      <div class="row"><button id="newBook">New narration</button><button class="subtle danger" id="delete" hidden>Delete project</button></div>
+    </section>
+    <section class="stack"><h2>Rendered chapters</h2><div data-render-slot="chapter"></div><div id="chapterRecordings" class="stack"></div></section>
+    <section class="card stack"><h2>Master and export</h2>
+      <label>Pause between chapters (seconds)<input type="number" id="pause" step=".1" min="0" max="10" value=".7"></label>
+      <div class="row"><button id="render" class="primary">Render audiobook</button><button id="export">Export project JSON</button></div>
+      <div data-render-slot="master"></div><div id="files" class="stack" hidden><formant-clip id="masterClip"></formant-clip><div class="row" id="links"></div></div>
+    </section>
+  </div>
+
+  <aside class="stack"><fieldset id="chapterCast" class="card stack voice-casting-panel"><h2>Chapter voice</h2>
+    <p class="note" id="castingTarget"></p>
+    <label>Speech engine<select id="chapterEngine"></select></label>
+    <select id="chapterVoice" hidden aria-label="Selected chapter voice"></select>
+    <div id="applyChapter"></div><formant-voices id="chapterVoiceBrowser"></formant-voices>
+    <label id="referenceField" hidden>Exact reference transcript<textarea id="referenceText" rows="2" maxlength="4000"></textarea></label>
+  </fieldset></aside>
+</div></main></body></html>

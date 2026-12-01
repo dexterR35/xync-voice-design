@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><script src="/theme.js"></script><script defer src="/studio-components.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dubbing studio · Xync Voice Design</title><script type="module" src="/dubbing.js"></script><link rel="stylesheet" href="/font/studio-font.css"><link rel="stylesheet" href="/studio-assets/index.css"><script type="module" src="/studio-assets/index.js"></script></head>
+<body class="toolpage" data-initializing><div id="tool-navigation"></div>
+<main class="frame">
+<studio-banner><h1>Dubbing studio<span>.</span></h1><p>Translate a performance, cast each speaker, and time the new dialogue to the picture.</p></studio-banner>
+
+<div class="studio-grid dubbing-grid">
+<div class="rail-column"><aside class="studio-rail stack">
+<section class="card railCard stack"><h2>Projects</h2><div id="projects" class="list"></div></section>
+<section class="card railCard stack"><h2>Source media</h2>
+<label class="filebox" id="dropbox"><strong>Choose audio or video</strong><span class="note" id="fileLabel">Drop a file here · up to 256 MiB</span><input type="file" id="sourceFile" accept="audio/*,video/*,.mkv,.mov,.m4a" aria-label="Choose source media"></label>
+<details><summary>Import from a link</summary><div class="stack"><label>Direct media URL<input type="url" id="mediaUrl" placeholder="https://…"></label><button id="fetchUrl">Load media</button><small class="note">Use an HTTPS media link that allows browser downloads.</small></div></details>
+<button id="microphone">Record microphone</button>
+<label>Spoken language<select id="sourceLang"></select></label><label>Speakers<select id="speakerCount"></select></label>
+<label>First target language<select id="firstTarget"></select></label>
+<button id="import" class="primary" disabled>Upload and transcribe</button><button id="importOnly" disabled>Upload for manual timing</button>
+</section></aside></div>
+<div class="stack"><p id="message" role="status" class="message"></p>
+<section id="demo" class="card stack">
+<div class="row between"><h2>Hear a dubbing example</h2><label>Dub language<select id="demoLanguage"><option value="spanish">Spanish</option><option value="french">French</option></select></label></div>
+<div class="dubbing-recordings"><formant-clip id="demoWaveA"></formant-clip><audio id="demoOriginal" preload="metadata" src="/dubbing-demo/original.wav"></audio>
+<formant-clip id="demoWaveB"></formant-clip><audio preload="metadata" id="demoDub" src="/dubbing-demo/spanish.wav"></audio></div>
+<div class="row between"><label class="check"><input type="checkbox" id="demoSync" checked>Link playheads</label><button id="useDemo">Edit this example</button></div>
+</section>
+<div id="project" hidden>
+<section class="project-monitor">
+  <div class="project-bar"><h2 id="projectHeading">Dubbing project</h2>
+    <div class="project-state" role="status"><span id="phase"></span><button id="cancelOp" hidden>Cancel operation</button></div>
+    <button id="settingsToggle" aria-controls="dubSettings" aria-expanded="false">Settings</button>
+  </div>
+  <details id="previewMonitors"><summary>Media preview</summary>
+    <div class="cols"><div class="mediaCard"><h3>Original</h3><div id="sourcePlayer"></div></div>
+    <div class="mediaCard"><h3 id="dubPlayerTitle">Dubbed audio</h3><div data-render-slot="dub"></div><div id="dubPlayer"></div><small id="dubHint">Render the selected language to audition the finished track.</small></div></div>
+    <label class="check"><input type="checkbox" checked id="sync">Link playheads</label>
+  </details>
+</section>
+
+<fieldset id="editing"><section class="sequence" aria-labelledby="sequenceHeading">
+<div class="sequence-title">
+  <div><h2 id="sequenceHeading">Dialogue timeline</h2><span id="trackSummary"></span></div>
+  <div class="sequence-actions"><button id="addSegment">＋ Caption</button><button id="save" class="primary">Save edits</button></div>
+</div>
+<div class="sequence-tools">
+  <div class="sequence-transport">
+    <button id="prevClip" class="transport-step" aria-label="Previous caption" title="Previous caption">⏮</button>
+    <button id="seqPlay" aria-label="Play source" title="Play source">▶</button>
+    <button id="nextClip" class="transport-step" aria-label="Next caption" title="Next caption">⏭</button>
+    <output id="seqTime">0:00.00</output><small id="seqDuration"></small>
+  </div>
+  <div class="sequence-zoom">
+    <button id="seqSnap" aria-pressed="true" title="Snap clip edges to nearby captions">Snap</button>
+    <button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomFit" title="Show the full timeline">Fit</button><button id="zoomIn" aria-label="Zoom in">＋</button>
+  </div>
+</div>
+<div class="seq-scroll" id="seqScroll" tabindex="0" aria-label="Timeline tracks"><div id="seqBoard"></div></div>
+<div class="seq-overview"><span>Overview</span><div id="overviewTrack">
+  <canvas id="overviewWave" aria-hidden="true"></canvas><div id="overviewWindow"></div><div id="overviewHead"></div>
+  <input type="range" id="overviewPan" aria-label="Scroll timeline overview" min="0" max="1000" value="0">
+</div></div>
+<div class="seq-edit-status"><span id="editRange"></span><span>Drag to move · Drag an edge to trim</span></div>
+<div class="clip-inspector" id="segments"></div>
+</section>
+<div class="editor-action-row"><button id="translate">Translate captions</button><button id="render">Render this language</button><button id="dubAll" class="primary">Dub all languages</button></div></fieldset>
+<section class="exports"><h2>Exports</h2><div class="row" id="downloads"></div></section>
+<dialog id="dubSettings" aria-labelledby="settingsHeading">
+  <header class="settings-head"><h2 id="settingsHeading">Dubbing settings</h2><button id="closeSettings" aria-label="Close settings" title="Close settings">×</button></header>
+  <div class="settings-tabs" role="tablist" aria-label="Dubbing settings">
+    <button id="voicesTab" role="tab" aria-controls="voicesSettings" aria-selected="true">Voices</button>
+    <button id="mixTab" role="tab" aria-controls="mixSettings" aria-selected="false" tabindex="-1">Mix</button>
+    <button id="projectTab" role="tab" aria-controls="projectSettings" aria-selected="false" tabindex="-1">Project</button>
+  </div>
+  <fieldset id="settingsFields">
+    <section id="voicesSettings" class="stack" role="tabpanel" aria-labelledby="voicesTab">
+      <label>Dub language<select id="target"></select></label>
+      <details><summary>Manage languages</summary><div class="row"><label>New language or dialect<input id="newLang" maxlength="12" list="languageCodes" placeholder="e.g. es-MX"></label><button id="addLanguage">Add language</button></div><datalist id="languageCodes"></datalist>
+<button id="removeLanguage" class="subtle danger">Remove target language</button></details>
+      <label>Speaker track<select id="castSpeaker"></select></label>
+      <div id="applySpeaker"></div><div id="cast" class="stack"></div>
+<div class="row"><button id="addSpeaker">Add speaker</button></div>
+
+    </section>
+    <section id="mixSettings" class="stack" role="tabpanel" aria-labelledby="mixTab" hidden><div class="cols"><label>Local translator<select id="translator"><option value="qwen">Qwen · dialect and tone</option><option value="argos">Argos · language packs</option></select></label><label>Dialogue timing<select id="timing"><option value="natural">Keep natural pauses</option><option value="fit">Fill each caption</option></select></label></div>
+<label id="toneField">Delivery or dialect instructions<input id="tone" maxlength="160" placeholder="Conversational Mexican Spanish"></label>
+<label id="originalLevel">Original track level (0–50%)<input type="number" id="mix" step="1" min="0" max="50" value="0"><small>The original track includes the source dialogue, music and ambience.</small></label>
+<label class="filebox"><strong>Choose a music and effects track</strong><span class="note">A separate backing track replaces the original mix under the new voices.</span><input type="file" id="bedFile" accept="audio/*,.flac,.wav,.m4a" aria-label="Choose music and effects track"></label>
+<div id="bedControls" class="stack" hidden><strong id="bedName"></strong><formant-clip id="bedClip"></formant-clip><audio id="bedPreview" preload="metadata"></audio><label>Backing track level (0–100%)<input id="bedMix" type="number" min="0" max="100" value="100"></label><div><button id="removeBed" class="subtle danger">Remove backing track</button></div></div>
+</section>
+    <section id="projectSettings" class="stack" role="tabpanel" aria-labelledby="projectTab" hidden><label>Project name<input id="projectName" maxlength="120"></label><div class="cols"><label>Spoken language<select id="editSource"></select></label><label>Speakers to detect<select id="editSpeakers"></select></label></div><p class="note">Transcribe the source again to apply detection changes. You can also assign speakers directly to each caption.</p><div class="row"><button id="transcribe">Transcribe source</button><button id="importSrt">Import SRT</button><input id="srtFile" hidden type="file" accept=".srt"><button id="copyTranscript">Copy transcript</button></div><button class="subtle danger" id="deleteProject">Delete project</button></section>
+  </fieldset>
+</dialog>
+</div></div>
+</div></main></body></html>

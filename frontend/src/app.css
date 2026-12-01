@@ -1,0 +1,6 @@
+/* One stylesheet for every Xync Voice Design page, in cascade order:
+   shared component defaults → dubbing timeline → studio skin (palette inside) → tool page layout. */
+@import "../../static/studio-components.css";
+@import "../../static/dubbing-timeline.css";
+@import "./studio.css";
+@import "../../static/tools.css";

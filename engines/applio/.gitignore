@@ -1,0 +1,7 @@
+.venv/
+upstream/
+models/*.pth
+models/*.index
+*.log
+__pycache__/
+

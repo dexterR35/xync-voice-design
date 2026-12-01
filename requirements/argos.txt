@@ -1,0 +1,5 @@
+# Timed cues use Argos tokenizers and CTranslate2 directly; no sentence-detection models are needed.
+ctranslate2==4.9.1
+sentencepiece==0.2.3
+sacremoses==0.1.1
+packaging>=24,<27

@@ -1,0 +1,24 @@
+# The local WAV reference and Vocos runner do not use ASR, training CLIs or Gradio.
+torch==2.7.1
+torchaudio==2.7.1
+numpy==1.26.4
+transformers==5.2.0
+accelerate
+cached-path
+datasets
+pyarrow==20.0.0
+ema-pytorch
+hydra-core
+librosa==0.11.0
+matplotlib
+pydub
+pypinyin
+rjieba
+safetensors
+soundfile
+torchdiffeq
+tqdm
+unidecode
+vocos==0.1.0
+wandb
+x-transformers==1.44.8

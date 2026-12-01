@@ -1,0 +1,76 @@
+{
+  "repo": "Nekochu/RVC-VCTK_Voice-sample",
+  "revision": "005c2f948ee9dafd7e3aa7f261b4c3a24beebeef",
+  "voices": {
+    "VCTK-p226.pth": {
+      "path": "M/p226/rmvpe/Mp226rmvpe.pth",
+      "size": 55224656,
+      "sha256": "0a1d55e17cf08c922596710e58a0862cb54c8ea2ab037a5fc1f85c5f08ab4b18",
+      "speaker": "p226",
+      "gender": "Male"
+    },
+    "VCTK-p231.pth": {
+      "path": "F/p231/rmvpe/Fp231rmvpe.pth",
+      "size": 55224656,
+      "sha256": "12f819e129c6e48779439e491b85593b8819d094f751c3515ea13be6bd8b5a59",
+      "speaker": "p231",
+      "gender": "Female"
+    },
+    "VCTK-p238.pth": {
+      "path": "F/p238/rmvpe/Fp238rmvpe.pth",
+      "size": 55224656,
+      "sha256": "a32d7a2311a6ce484a497197d3f749ed3ec08d7e748ba5e88a6c8dc191f3cffc",
+      "speaker": "p238",
+      "gender": "Female"
+    },
+    "VCTK-p249.pth": {
+      "path": "F/p249/rmvpe/Fp249rmvpe.pth",
+      "size": 55224656,
+      "sha256": "3515820454b83d01aaecd5cacbccd02f289fe0b1a5d4c724e9e1007d3e0def8e",
+      "speaker": "p249",
+      "gender": "Female"
+    },
+    "VCTK-p262.pth": {
+      "path": "F/p262/rmvpe/Fp262rmvpe.pth",
+      "size": 55224656,
+      "sha256": "800c9b79095bdd3053c5972519359e6fb6d743feb241599133bca305d947cd62",
+      "speaker": "p262",
+      "gender": "Female"
+    },
+    "VCTK-p274.pth": {
+      "path": "M/p274/Mp274.pth",
+      "size": 55193241,
+      "sha256": "bcba880bf4d0a51598b69fe68b8c128ab95a9aae4c6d39add61dd4f847275c66",
+      "speaker": "p274",
+      "gender": "Male"
+    },
+    "VCTK-p280.pth": {
+      "path": "F/p280/rmvpe/Fp280rmvpe.pth",
+      "size": 55224656,
+      "sha256": "f0d05ef15712877353c4db28e0884fd28589d6b1d57f029943588efc6177c288",
+      "speaker": "p280",
+      "gender": "Female"
+    },
+    "VCTK-p311.pth": {
+      "path": "M/p311/Mp311.pth",
+      "size": 55193241,
+      "sha256": "5c6421bcc518ddd6028247d2c4616d2e183ff9d043b8657b7e5fc0afc1a872c3",
+      "speaker": "p311",
+      "gender": "Male"
+    },
+    "VCTK-p323.pth": {
+      "path": "F/p323/rmvpe/Fp323rmvpe.pth",
+      "size": 55224656,
+      "sha256": "324bf927fe1b3c58dca453d3cbe8dbcef5e0c69b3681c9719d53207316e54105",
+      "speaker": "p323",
+      "gender": "Female"
+    },
+    "VCTK-p340.pth": {
+      "path": "F/p340/rmvpe/Fp340rmvpe.pth",
+      "size": 55224656,
+      "sha256": "90e43587887e7f6b3155eff3ca0c74105137fb919f623ae2b1be82f190f6fec1",
+      "speaker": "p340",
+      "gender": "Female"
+    }
+  }
+}

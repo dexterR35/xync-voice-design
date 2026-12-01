@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/theme.js"></script><script defer src="/studio-components.js"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice design · Xync Voice Design</title>
+  
+  <script type="module" src="/design.js"></script>
+<link rel="stylesheet" href="/font/studio-font.css"><link rel="stylesheet" href="/studio-assets/index.css"><script type="module" src="/studio-assets/index.js"></script></head>
+<body class="toolpage" data-initializing>
+<div id="tool-navigation"></div>
+<main class="frame">
+  <studio-banner><h1>Voice design<span>.</span></h1><p>Describe a voice, hear it perform, and save the recording as a voice for your studio.</p></studio-banner>
+<div class="studio-grid design-workspace">
+  <div class="rail-column"><details class="card" id="designComposer" open><summary>Voice direction</summary>
+<form id="designForm" class="card stack">
+      
+      <div class="direction-pair"><label>Description<textarea id="direction" required maxlength="800" rows="4" placeholder="A warm, mature British narrator with a low register and unhurried delivery."></textarea></label>
+      <label>Audition script<textarea id="script" required maxlength="280" rows="4">When the last train rolled away, she raised the lantern. Across the water, a second light was waiting for her.</textarea></label>
+      </div>
+      <details><summary>Fine-tune the delivery</summary><div id="traits" class="cols"></div><label>Seed<input id="designSeed" type="number" min="-1" max="2147483647" value="-1"><small id="lastDesignSeed">Use −1 for a random seed.</small></label></details>
+      <div class="cols"><label>Spoken language<select id="language"></select></label><label>Compute<select id="device"><option value="auto">Automatic · NVIDIA first</option><option value="cpu">CPU only</option></select></label></div>
+      <details class="design-help"><summary>Recording guidance</summary><p class="note">Aim for a 6–25 second reading to use this voice across engines. The first audition downloads the 4.5 GB Qwen3-TTS VoiceDesign model to the studio PC. <a href="/voice-credits.html">Voice credits</a></p></details>
+      <div class="editor-action-row">
+        <button class="primary" type="submit" id="render">Generate audition</button></div>
+    </form></details></div>
+  <div class="studio-body"><p id="message" class="message" role="status" aria-live="polite"></p>
+  <div class="design-grid"><div class="stack">
+    <nav class="library-switch" aria-label="Voice library"><button id="editTab" aria-pressed="true">Auditions</button><button id="savedTab" aria-pressed="false">Saved voices</button></nav>
+    <section id="savedView" class="card stack" hidden><h2>Saved voices</h2><p class="note">These reference recordings are available in Chatterbox, Turbo, F5-TTS and Fish Speech in this browser.</p><div id="saved" class="design-list"></div></section>
+    <div id="designView" class="stack">
+    <div id="recent"></div>
+    <dialog id="result" class="studio-dialog profile-dialog" aria-labelledby="profileHeading"><div class="stack"><div class="section-heading"><h2 id="profileHeading">Edit voice profile</h2><button type="button" id="closeEditor" aria-label="Close editor">Close</button></div><p class="note" id="resultInfo"></p>
+      <formant-clip id="resultClip"></formant-clip>
+      <label>Profile name<input id="profileName" maxlength="70" autocomplete="off" placeholder="e.g. Lantern keeper"></label>
+      <label>Spoken transcript<textarea id="transcript" rows="2" maxlength="1000"></textarea></label>
+      <fieldset id="profileEngines" class="profile-engines"><legend>Use this voice in</legend><div class="target-chips">
+        <label><input type="checkbox" value="chatterbox" checked>Chatterbox</label>
+        <label><input type="checkbox" value="turbo" checked>Chatterbox Turbo</label>
+        <label><input type="checkbox" value="kokoro" checked>Kokoro</label>
+        <label><input type="checkbox" value="f5" checked>F5-TTS</label>
+        <label><input type="checkbox" value="fish" checked>Fish Speech</label>
+      </div></fieldset>
+      <p id="saveHint" class="note"></p><div class="row"><button id="save" class="primary">Save voice profile</button><a class="act" id="download" download="audition.wav">Download WAV</a><div id="useSaved"></div></div>
+    <p id="profileStatus" role="status"></p></div></dialog></div></div>
+    <aside class="stack"><section class="card stack voice-casting-panel"><div><h2>Starting voices</h2><p class="note">Audition a recording, then use its direction to make a variation.</p></div>
+    <formant-voices id="starters"></formant-voices></section>
+    </aside>
+  </div>
+  
+</div></div></main>
+</body></html>

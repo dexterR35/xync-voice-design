@@ -1,0 +1,15 @@
+# Resemble Enhance inference only. Upstream requires DeepSpeed for training, which the studio
+# does not install. The worker loads the enhancer modules without the training stack.
+torch==2.7.1
+torchaudio==2.7.1
+numpy==1.26.4
+omegaconf==2.3.0
+rich
+scipy
+matplotlib
+pandas
+# The enhancer logs a parameter summary through pandas.DataFrame.to_markdown.
+tabulate
+pyyaml
+tqdm
+soundfile
